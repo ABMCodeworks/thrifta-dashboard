@@ -1,5 +1,13 @@
 # Security Notes — Thrifta Admin
 
+## Data access monitoring and emergency lockdown
+
+See [SECURITY_MONITORING.md](SECURITY_MONITORING.md) for the Data Access dashboard,
+server audit collector, protected monitoring collections, deployment checklist,
+and remaining production exposure. The current `firestore.rules` includes these
+controls; the older rule snippets below describe the original MFA-only setup
+and must not replace the current file.
+
 ## Authentication overview
 
 1. **Email + password** (Firebase Auth) — only addresses in

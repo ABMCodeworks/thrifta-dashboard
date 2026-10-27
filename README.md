@@ -1,5 +1,10 @@
 # Thrifta Admin Dashboard
 
+Data access monitoring and emergency lockdown setup:
+[SECURITY_MONITORING.md](SECURITY_MONITORING.md). These features require deployed
+Firebase Functions, rules and a Cloud Audit Logs sink; a frontend build alone
+does not activate monitoring.
+
 A minimal React + Vite + Tailwind dashboard that connects to Firebase and shows:
 
 * Total number of users  

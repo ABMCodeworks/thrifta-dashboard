@@ -8,6 +8,7 @@ const NAV = [
   { to: "/users", label: "Users", icon: "users" },
   { to: "/support", label: "Support", icon: "support" },
   { to: "/security", label: "Security", icon: "shield" },
+  { to: "/access-monitoring", label: "Data Access", icon: "shield" },
 ];
 
 function NavItems({ onNavigate }) {

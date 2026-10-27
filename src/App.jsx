@@ -9,6 +9,7 @@ import AppLayout from "./components/layout/AppLayout";
 import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Security from "./pages/Security.jsx";
+import AccessMonitoring from "./pages/AccessMonitoring.jsx";
 import ReportsOverview from "./pages/ReportsOverview.jsx";
 import UserReports from "./pages/UserReports.jsx";
 import ProductReports from "./pages/ProductReports.jsx";
@@ -98,6 +99,7 @@ export default function App() {
       />
 
       {/* Security is reachable without MFA so first-time enrollment can happen */}
+      <Route path="/access-monitoring" element={<Protected title="Data Access"><AccessMonitoring /></Protected>} />
       <Route
         path="/security"
         element={

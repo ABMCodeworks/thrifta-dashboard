@@ -2,3 +2,6 @@ node_modules
 dist
 .env
 .idea
+.firebase/
+firebase-debug.log*
+firestore-debug.log
