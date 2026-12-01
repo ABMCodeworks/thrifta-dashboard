@@ -21,7 +21,12 @@
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0"
   },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "^1.14.7"
+    }
+  },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.12.0"
   }
 }

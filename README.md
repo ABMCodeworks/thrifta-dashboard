@@ -14,8 +14,9 @@ A minimal React + Vite + Tailwind dashboard that connects to Firebase and shows:
 
 ## Quick Start
 
-Use Node.js 22.12 or newer for the dashboard tooling. Firebase Functions deploy
-with the Node.js 22 runtime.
+Use Node.js 24.12 or newer for dashboard tooling and Firebase rules tests, as
+required by the latest Firebase client SDK. Firebase Functions deploy with the
+Node.js 22 runtime; their production dependencies support Node.js 22.
 
 ```bash
 git clone <your‑repo‑url>

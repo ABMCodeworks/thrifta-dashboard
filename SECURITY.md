@@ -93,3 +93,19 @@ tool but not a server-enforced control:
 Firebase web config keys (`VITE_FIREBASE_*`) are not secrets — security comes
 from Firestore rules, not from hiding them. Keep `.env` out of version control
 (already in `.gitignore`).
+
+## Dependency security
+
+Both package manifests override `@firebase/firestore`'s pinned `@grpc/grpc-js`
+dependency with `^1.14.7`. This keeps the current Firebase SDK while excluding
+the vulnerable gRPC releases described in
+[GHSA-m9gg-hp2v-232j](https://github.com/advisories/GHSA-m9gg-hp2v-232j) and
+[GHSA-f596-whhp-79r4](https://github.com/advisories/GHSA-f596-whhp-79r4).
+Remove the overrides once Firebase itself requires a patched gRPC version.
+
+Check both dependency trees after updates:
+
+```bash
+npm audit
+npm audit --prefix functions
+```
