@@ -410,7 +410,7 @@ export default function UserManagement() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by UID, name, email, or plan…"
-          className="border rounded px-3 py-2 w-full sm:max-w-sm"
+          className="border rounded-sm px-3 py-2 w-full sm:max-w-sm"
         />
 
         <div className="flex flex-wrap gap-2">
@@ -475,7 +475,7 @@ export default function UserManagement() {
                   {u.warnings ?? 0}
                   <button
                     onClick={() => addWarning(u.uid)}
-                    className="ml-2 text-[11px] px-1 py-0.5 bg-yellow-400 rounded"
+                    className="ml-2 text-[11px] px-1 py-0.5 bg-yellow-400 rounded-sm"
                   >
                     +1
                   </button>
@@ -490,19 +490,19 @@ export default function UserManagement() {
                 <td className="border px-3 py-2 space-y-1">
                   <button
                     onClick={() => openNotifModal(u.uid)}
-                    className="block w-full px-2 py-1 bg-indigo-500 text-white rounded text-xs"
+                    className="block w-full px-2 py-1 bg-indigo-500 text-white rounded-sm text-xs"
                   >
                     Send Notification
                   </button>
                   <button
                     onClick={() => openMsgModal(u.uid)}
-                    className="block w-full px-2 py-1 bg-blue-500 text-white rounded text-xs"
+                    className="block w-full px-2 py-1 bg-blue-500 text-white rounded-sm text-xs"
                   >
                     Send Message
                   </button>
                   <button
                     onClick={() => setChatUserId(u.uid)}
-                    className="block w-full px-2 py-1 bg-gray-700 text-white rounded text-xs"
+                    className="block w-full px-2 py-1 bg-gray-700 text-white rounded-sm text-xs"
                   >
                     View Chats
                   </button>
@@ -510,14 +510,14 @@ export default function UserManagement() {
                     onClick={() => undraftAllProducts(u)}
                     disabled={Boolean(undraftingUid || busyUid) || !subscriptionProductLimit(u)}
                     title={subscriptionProductLimit(u) ? "Undraft products up to the subscription limit" : "Requires an active subscription"}
-                    className="block w-full px-2 py-1 bg-emerald-600 text-white rounded text-xs disabled:opacity-60"
+                    className="block w-full px-2 py-1 bg-emerald-600 text-white rounded-sm text-xs disabled:opacity-60"
                   >
                     {undraftingUid === u.uid ? "Undrafting…" : "Undraft All Products"}
                   </button>
                   <button
                     onClick={() => deleteUserCompletely(u.uid)}
                     disabled={Boolean(busyUid || undraftingUid)}
-                    className="block w-full px-2 py-1 bg-red-600 text-white rounded text-xs disabled:opacity-60"
+                    className="block w-full px-2 py-1 bg-red-600 text-white rounded-sm text-xs disabled:opacity-60"
                   >
                     {busyUid === u.uid ? "Deleting…" : "Delete User"}
                   </button>
@@ -540,7 +540,7 @@ export default function UserManagement() {
               Close
             </button>
           </div>
-          <div className="flex border rounded h-80 overflow-hidden">
+          <div className="flex border rounded-sm h-80 overflow-hidden">
             <aside className="w-1/3 border-r overflow-y-auto">
               {chatThreads.map((t) => (
                 <button
@@ -570,33 +570,33 @@ export default function UserManagement() {
 
       {/* Notification Modal */}
       {showNotifModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
             <h2 className="text-lg font-semibold mb-4">Send Notification</h2>
             <input
               value={notifTitle}
               onChange={(e) => setNotifTitle(e.target.value)}
               placeholder="Title"
-              className="w-full border rounded p-2 mb-3"
+              className="w-full border rounded-sm p-2 mb-3"
             />
             <textarea
               rows={4}
               value={notifBody}
               onChange={(e) => setNotifBody(e.target.value)}
               placeholder="Message"
-              className="w-full border rounded p-2 mb-4 resize-y"
+              className="w-full border rounded-sm p-2 mb-4 resize-y"
             />
             <div className="flex justify-end space-x-2">
               <button
                 onClick={closeNotif}
-                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                className="px-4 py-2 bg-gray-300 rounded-sm hover:bg-gray-400"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSendNotif}
                 disabled={!notifTitle.trim() || !notifBody.trim()}
-                className="px-4 py-2 bg-indigo-600 text-white rounded disabled:opacity-50"
+                className="px-4 py-2 bg-indigo-600 text-white rounded-sm disabled:opacity-50"
               >
                 Send
               </button>
@@ -607,7 +607,7 @@ export default function UserManagement() {
 
       {/* Message Modal */}
       {showMsgModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
             <h2 className="text-lg font-semibold mb-4">Send Message</h2>
             <textarea
@@ -615,19 +615,19 @@ export default function UserManagement() {
               value={msgText}
               onChange={(e) => setMsgText(e.target.value)}
               placeholder="Type your chat message…"
-              className="w-full border rounded p-2 mb-4 resize-y"
+              className="w-full border rounded-sm p-2 mb-4 resize-y"
             />
             <div className="flex justify-end space-x-2">
               <button
                 onClick={closeMsg}
-                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                className="px-4 py-2 bg-gray-300 rounded-sm hover:bg-gray-400"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSendMsg}
                 disabled={!msgText.trim()}
-                className="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50"
+                className="px-4 py-2 bg-blue-600 text-white rounded-sm disabled:opacity-50"
               >
                 Send
               </button>

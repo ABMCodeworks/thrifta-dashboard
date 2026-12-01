@@ -14,6 +14,9 @@ A minimal React + Vite + Tailwind dashboard that connects to Firebase and shows:
 
 ## Quick Start
 
+Use Node.js 22.12 or newer for the dashboard tooling. Firebase Functions deploy
+with the Node.js 22 runtime.
+
 ```bash
 git clone <your‑repo‑url>
 cd thrifta-dashboard

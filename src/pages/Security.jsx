@@ -206,7 +206,7 @@ export default function Security() {
                     maxLength={6}
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-center text-lg tracking-[0.4em] outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-center text-lg tracking-[0.4em] outline-hidden focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
                     placeholder="••••••"
                     autoFocus
                   />

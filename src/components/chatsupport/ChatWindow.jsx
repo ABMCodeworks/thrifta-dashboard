@@ -89,7 +89,7 @@ export default function ChatWindow({ userId }) {
                 {messages.map((m) => (
                     <div
                         key={m.id}
-                        className={`max-w-xs px-3 py-2 rounded ${m.senderID === ADMIN_UID
+                        className={`max-w-xs px-3 py-2 rounded-sm ${m.senderID === ADMIN_UID
                                 ? "ml-auto bg-blue-600 text-white"
                                 : "bg-white border"
                             }`}
@@ -104,12 +104,12 @@ export default function ChatWindow({ userId }) {
                 <input
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    className="flex-1 border rounded px-3 py-2 mr-3"
+                    className="flex-1 border rounded-sm px-3 py-2 mr-3"
                     placeholder="Type a message…"
                 />
                 <button
                     type="submit"
-                    className="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-40"
+                    className="px-4 py-2 bg-blue-600 text-white rounded-sm disabled:opacity-40"
                     disabled={!input.trim()}
                 >
                     Send

@@ -199,7 +199,7 @@ export default function ProductReports() {
   return (
     <div className="relative">
       {toast && (
-        <div className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded shadow">
+        <div className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-sm shadow-sm">
           {toast}
         </div>
       )}
@@ -227,7 +227,7 @@ export default function ProductReports() {
                       <img
                         src={r.product.image_urls?.[0]}
                         alt={r.product.name}
-                        className="w-16 h-16 object-cover rounded"
+                        className="w-16 h-16 object-cover rounded-sm"
                       />
                       <div>
                         <p className="font-medium">{r.product.name}</p>
@@ -281,14 +281,14 @@ export default function ProductReports() {
                 <td className="border px-3 py-2 space-y-1">
                   <button
                     onClick={() => openCustomModal(r.product?.sellerId)}
-                    className="block w-full px-2 py-1 bg-blue-500 text-white rounded text-xs"
+                    className="block w-full px-2 py-1 bg-blue-500 text-white rounded-sm text-xs"
                   >
                     Send Message
                   </button>
 
                   <button
                     onClick={() => respondToReporter(r.reporterUserId)}
-                    className="block w-full px-2 py-1 bg-purple-500 text-white rounded text-xs"
+                    className="block w-full px-2 py-1 bg-purple-500 text-white rounded-sm text-xs"
                   >
                     Respond to Reporter
                   </button>
@@ -296,7 +296,7 @@ export default function ProductReports() {
                   <button
                     disabled={!r.product}
                     onClick={() => banSeller(r.product?.sellerId)}
-                    className="block w-full px-2 py-1 bg-red-500 text-white rounded text-xs disabled:opacity-50"
+                    className="block w-full px-2 py-1 bg-red-500 text-white rounded-sm text-xs disabled:opacity-50"
                   >
                     Ban seller
                   </button>
@@ -306,7 +306,7 @@ export default function ProductReports() {
                     onClick={() =>
                       warnSeller(r.product?.sellerId, r.product?.name)
                     }
-                    className="block w-full px-2 py-1 bg-yellow-400 rounded text-xs disabled:opacity-50"
+                    className="block w-full px-2 py-1 bg-yellow-400 rounded-sm text-xs disabled:opacity-50"
                   >
                     Warn seller
                   </button>
@@ -314,7 +314,7 @@ export default function ProductReports() {
                   <button
                     disabled={!r.product}
                     onClick={() => addWarningCount(r.product.sellerId)}
-                    className="block w-full px-2 py-1 bg-orange-500 text-white rounded text-xs disabled:opacity-50"
+                    className="block w-full px-2 py-1 bg-orange-500 text-white rounded-sm text-xs disabled:opacity-50"
                   >
                     Add Warning
                   </button>
@@ -322,7 +322,7 @@ export default function ProductReports() {
                   {r.product && (
                     <button
                       onClick={() => deleteProduct(r.productId)}
-                      className="block w-full px-2 py-1 bg-gray-700 text-white rounded text-xs"
+                      className="block w-full px-2 py-1 bg-gray-700 text-white rounded-sm text-xs"
                     >
                       Delete product
                     </button>
@@ -336,27 +336,27 @@ export default function ProductReports() {
 
       {/* ───────── Custom Message Modal ───────── */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg shadow-lg w-full max-w-lg p-6">
             <h2 className="text-lg font-semibold mb-4">Send Custom Message</h2>
             <textarea
               rows={6}
               value={modalText}
               onChange={(e) => setModalText(e.target.value)}
-              className="w-full border rounded p-2 mb-4 resize-y"
+              className="w-full border rounded-sm p-2 mb-4 resize-y"
               placeholder="Type your message here…"
             />
             <div className="flex justify-end space-x-2">
               <button
                 onClick={closeCustomModal}
-                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                className="px-4 py-2 bg-gray-300 rounded-sm hover:bg-gray-400"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSendCustom}
                 disabled={!modalText.trim()}
-                className="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50"
+                className="px-4 py-2 bg-blue-600 text-white rounded-sm disabled:opacity-50"
               >
                 Send
               </button>

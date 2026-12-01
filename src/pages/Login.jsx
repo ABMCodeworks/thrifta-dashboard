@@ -95,7 +95,7 @@ export default function Login() {
             autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-hidden focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
             placeholder="you@thrifta.app"
             required
           />
@@ -109,7 +109,7 @@ export default function Login() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 outline-hidden focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
               required
             />
             <button
@@ -128,7 +128,7 @@ export default function Login() {
             type="checkbox"
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+            className="h-4 w-4 rounded-sm border-slate-300 text-brand-600 focus:ring-brand-500"
           />
           Keep me signed in on this device
         </label>
